@@ -11,8 +11,9 @@
 # removes it. Run the script again to update VS Code and the workbench.
 # Windows: VS Code belongs on the Windows side; run this script in WSL2, it says what to do.
 #
-# The workbench comes from the newest release of joergr72idb/retro-workbench, downloaded with
-# the GitHub CLI `gh` (the repository is private: `gh auth login` first).
+# The workbench comes from the newest release of joergr72idb/retro-workbench (checked against the
+# release's SHA256SUMS). While that repository is private, the GitHub CLI `gh` fetches it for
+# people with access (`gh auth login` first).
 set -e
 
 DIR="${1:-$HOME/retro}"
@@ -134,10 +135,21 @@ if [ -n "${VSIX:-}" ]; then
     [ -f "$VSIX" ] || die "no such file: $VSIX"
     say "Workbench: $VSIX (sha256 $(sha256 "$VSIX"))"
 else
-    command -v gh >/dev/null || die "the GitHub CLI gh is missing (Debian/Ubuntu: sudo apt install gh, macOS: brew install gh), then gh auth login"
-    gh auth status >/dev/null 2>&1 || die "gh is not logged in: gh auth login"
-    gh release download --repo "$REPO" --pattern '*.vsix' --pattern SHA256SUMS --dir "$TMP" \
-        || die "could not download the workbench release from $REPO (access to the repository?)"
+    # public: the newest release's files under a fixed URL; private (only for people with access):
+    # through the GitHub CLI
+    REL="${RELEASE_URL:-https://github.com/$REPO/releases/latest/download}"   # RELEASE_URL: for tests
+    if curl -fsSL -o "$TMP/SHA256SUMS" "$REL/SHA256SUMS" 2>/dev/null; then
+        name=$(grep '\.vsix$' "$TMP/SHA256SUMS" | head -1 | awk '{print $2}')
+        [ -n "$name" ] || die "no .vsix listed in the release's SHA256SUMS"
+        curl -fsSL -o "$TMP/$name" "$REL/$name" || die "could not download $REL/$name"
+    else
+        command -v gh >/dev/null || die "could not download the workbench from $REL
+(not public yet?) - with access to the repository: install the GitHub CLI gh (Debian/Ubuntu:
+sudo apt install gh, macOS: brew install gh), gh auth login, then this script again"
+        gh auth status >/dev/null 2>&1 || die "gh is not logged in: gh auth login"
+        gh release download --repo "$REPO" --pattern '*.vsix' --pattern SHA256SUMS --dir "$TMP" \
+            || die "could not download the workbench release from $REPO (access to the repository?)"
+    fi
     VSIX=$(ls "$TMP"/*.vsix | head -1)
     want=$(grep " $(basename "$VSIX")\$" "$TMP/SHA256SUMS" | cut -d' ' -f1)
     [ -n "$want" ] && [ "$(sha256 "$VSIX")" = "$want" ] || die "the workbench's checksum does not match SHA256SUMS"

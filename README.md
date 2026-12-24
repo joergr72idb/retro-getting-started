@@ -104,3 +104,8 @@ the connections work, and the course explains all of it. More on the profile pag
 Open an issue in the repository it is about (a kit, a game), or here if you don't know where it
 belongs. Reports from macOS and Windows (WSL2) are especially welcome: most testing so far
 happened on Linux.
+
+## Licence
+
+The scripts and texts here: MIT (see [LICENSE](LICENSE)). The kits, the games and the workbench
+have their own licences, each in its repository.

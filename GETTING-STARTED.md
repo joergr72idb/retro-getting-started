@@ -163,9 +163,9 @@ sh get-workbench.sh                # VS Code + the workbench into ~/retro, then 
 - **Windows (WSL2):** VS Code belongs on the Windows side (`winget install -e --id
   Microsoft.VisualStudioCode`, then the extension "WSL"). Run the script in WSL: it installs the
   workbench into VS Code's WSL part and opens the project folder.
-- The workbench comes from the newest release of its repository, through the GitHub CLI `gh`
-  (`gh auth login` once). While the workbench is not public, only people with access get it.
-  `VSIX=/path/to/retro-workbench.vsix sh get-workbench.sh` installs a file you have instead.
+- The workbench comes from the newest release of its repository, checked against the release's
+  `SHA256SUMS`. `VSIX=/path/to/retro-workbench.vsix sh get-workbench.sh` installs a file you
+  have instead.
 
 On the first start the workbench's Get Started page opens in `~/retro/my-first-project`. The
 kits in `~/retro` are found by themselves (they sit next to the project folder).
