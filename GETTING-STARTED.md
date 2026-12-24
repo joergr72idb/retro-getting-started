@@ -92,7 +92,36 @@ Each kit's README shows the few lines that tell your AI assistant (Claude Code, 
 where the server is. Then the assistant can type on the machine, read the screen, look into memory,
 set breakpoints and step through your code - on a computer from 1985.
 
-## 7. When something goes wrong
+## 7. Or all of it in VS Code: the Retro Workbench
+
+The Retro Workbench is a VS Code extension on top of the kits: Get kits, Set up, build, run and
+screenshot every machine from one project, with the screenshots side by side. One script gets
+VS Code, installs the workbench and starts it:
+
+```sh
+curl -O https://raw.githubusercontent.com/joergr72idb/retro-getting-started/main/get-workbench.sh
+sh get-workbench.sh                # VS Code + the workbench into ~/retro, then starts it
+~/retro/start-workbench.sh         # later: start it again
+```
+
+- **Linux and macOS:** the script puts Microsoft's portable VS Code into `~/retro/vscode`, with
+  its own settings and extensions. A VS Code you already have is not touched, no `sudo` is needed,
+  and deleting the folder removes it all. The download is checked against Microsoft's checksum.
+  Telemetry is switched off in this copy.
+- **Ubuntu 24.04 and newer** allow VS Code's sandbox only to programs AppArmor knows. The first
+  run prints two `sudo` lines that add a profile for this copy (the same one Ubuntu has for the
+  normal VS Code), once. `NO_SANDBOX=1 sh get-workbench.sh` starts it without the sandbox instead.
+- **Windows (WSL2):** VS Code belongs on the Windows side (`winget install -e --id
+  Microsoft.VisualStudioCode`, then the extension "WSL"). Run the script in WSL: it installs the
+  workbench into VS Code's WSL part and opens the project folder.
+- The workbench comes from the newest release of its repository, through the GitHub CLI `gh`
+  (`gh auth login` once). While the workbench is not public, only people with access get it.
+  `VSIX=/path/to/retro-workbench.vsix sh get-workbench.sh` installs a file you have instead.
+
+On the first start the workbench's Get Started page opens in `~/retro/my-first-project`. The
+kits in `~/retro` are found by themselves (they sit next to the project folder).
+
+## 8. When something goes wrong
 
 - **`make check` says something is missing:** it names the fix, usually one setup command.
 - **The setup stops with an apt line:** run that line in your own terminal, then the setup again.

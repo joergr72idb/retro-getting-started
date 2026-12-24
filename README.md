@@ -26,7 +26,9 @@ make && make shot                  # a sample program, run headless: build/shot.
 ```
 
 The setup builds the compiler and the emulator into the kit's own `opt/` folder, so the first
-run takes a while. After that, `make run` opens the emulator in a window. The whole walk, for any
+run takes a while. After that, `make run` opens the emulator in a window. If you prefer VS Code:
+`sh get-workbench.sh` gets it with the Retro Workbench, which drives all the kits (see step 7 of
+the guide). The whole walk, for any
 of the nine machines and for macOS: [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## Pick your path
