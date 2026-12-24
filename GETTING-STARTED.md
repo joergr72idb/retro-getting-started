@@ -13,11 +13,60 @@ its own README says so.
   PowerShell as administrator, then restart). Emulator windows come through WSLg. Work in the
   Linux home (`~/`), **never under `/mnt/c/...`**: that is slow, and its file permissions break
   the builds.
-- **git**, and some free disk space and time: each kit builds its compiler and emulator from
-  source into its own folder. That takes from a minute to about half an hour per kit, once.
+- **git**, free disk space (see below) and some time: each kit builds its compiler and emulator
+  from source into its own folder. That takes from a minute to about half an hour per kit, once.
 
 The setup scripts never use `sudo` themselves. When a system package is missing they print the
 `apt install` (or `brew install`) line for you to run, and stop. Run it, then start the setup again.
+
+## Two ways to use the kits
+
+**Stand-alone.** Every kit is a complete folder of its own. Clone the one you need anywhere
+(`git clone https://github.com/joergr72idb/development-kit-c64-and-fujinet`), run its setup and
+work in a terminal with `make`. No VS Code, no other kit, no script from here needed. That is how
+the kits started, and every kit's README describes this way.
+
+**Pulled by script, all in one retro folder.** `get-kits.sh` puts the kits you want into one
+folder, and `get-workbench.sh` adds an own VS Code with the Retro Workbench to the same folder:
+
+```
+~/retro/                               (or any folder you choose)
+├── development-kit-c64-and-fujinet/   a kit: its tools in opt/, sources in src/, output in build/
+├── development-kit-cpc-and-m4/
+├── ...
+├── vscode/                            the own VS Code, with its own settings and extensions
+├── my-first-project/                  your project; the workbench finds the kits next to it
+└── start-workbench.sh
+```
+
+- **The folder can be anywhere:** give the same folder to both scripts, for example
+  `sh get-kits.sh /data/retro` and `sh get-workbench.sh /data/retro`. Not under `/mnt/c/...` in
+  WSL, and no spaces in the path.
+- **Choose the place before the setup.** Some kits write their own path into the tools they
+  build, so a kit that is moved afterwards has to be set up again.
+- **Removing the folder removes everything:** the kits, their tools, the VS Code copy with its
+  settings and extensions, your projects inside it. Your normal VS Code and the rest of the
+  system are not touched. Only what you installed yourself stays: the system packages the setups
+  asked for (apt, Homebrew), and on Ubuntu the AppArmor profile from `get-workbench.sh`
+  (`sudo rm /etc/apparmor.d/retro-vscode`). Keep your own projects in git, or outside the folder.
+
+## Disk space
+
+Measured on the author's Linux computer, with all nine kits set up and in use for some weeks
+(the build folders hold the output of many builds):
+
+| Kit | Size | Kit | Size |
+|---|---|---|---|
+| Atari XL | 1.1 GB | Atari ST | 3.7 GB |
+| C64 | 1.6 GB | IBM PC/AT | 4.2 GB |
+| Apple II | 1.2 GB | Sinclair QL | 0.1 GB |
+| Schneider CPC | 0.2 GB | ZX Spectrum | 1.2 GB |
+| Amiga | 0.6 GB | VS Code with the workbench | 1.0 GB |
+
+**All of it together: about 15 GB.** Plan for that if you want everything; one or two kits need
+much less. Most of the space is the downloaded sources in each kit's `src/` (kept, so a single
+part can be rebuilt) and the build output in `build/`. The system packages
+the setups ask for come on top.
 
 ## 1. Get the kits
 

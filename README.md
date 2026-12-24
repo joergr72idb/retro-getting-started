@@ -29,7 +29,10 @@ The setup builds the compiler and the emulator into the kit's own `opt/` folder,
 run takes a while. After that, `make run` opens the emulator in a window. If you prefer VS Code:
 `sh get-workbench.sh` gets it with the Retro Workbench, which drives all the kits (see step 7 of
 the guide). The whole walk, for any
-of the nine machines and for macOS: [GETTING-STARTED.md](GETTING-STARTED.md).
+of the nine machines and for macOS: [GETTING-STARTED.md](GETTING-STARTED.md). It also explains
+the two ways to use the kits - each one stand-alone, or all in one retro folder with its own VS
+Code (delete the folder and everything is gone) - and how much disk space a full install takes
+(about 15 GB).
 
 ## Pick your path
 
