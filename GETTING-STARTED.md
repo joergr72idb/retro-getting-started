@@ -7,8 +7,8 @@ its own README says so.
 ## 0. What you need
 
 - **Linux** (Debian or Ubuntu; tested on Ubuntu 26.04): all nine kits.
-- **macOS** with [Homebrew](https://brew.sh): the Atari XL, C64, Apple II and CPC kits. The other
-  five follow, one by one.
+- **macOS** with [Homebrew](https://brew.sh): all nine kits (tested on Apple Silicon). The Amiga
+  kit builds GCC from amiga-gcc there instead of vbcc.
 - **Windows**: inside **WSL2**, a real Linux within Windows (`wsl --install -d Ubuntu-26.04` in
   PowerShell as administrator, then restart). Emulator windows come through WSLg. Work in the
   Linux home (`~/`), **never under `/mnt/c/...`**: that is slow, and its file permissions break
@@ -82,20 +82,32 @@ Each kit comes at its newest **tag** (`v1.0`, `v1.1`, ...): a version that was s
 scratch and tested. Run the script again later to move your kits to newer tags. Kits with your own
 changes in them are left alone.
 
-**Please don't download the kits as ZIP files from GitHub.** A ZIP has no tags and no history, so
-you can't tell which version you have, and you can't update it: you would download everything
-again. `get-kits.sh` (or a plain `git clone`) avoids all of that.
+> [!WARNING]
+> **Don't download the kits as ZIP files** (GitHub's green *Code* button, *Download ZIP*). A ZIP
+> has no tags and no history: you can't tell which version you have and nothing can update it.
+> Its folder is called `...-main`, so `get-kits.sh` doesn't know it and clones a second copy
+> beside it (the workbench then uses whichever it finds first). On Windows, a ZIP unpacked in Explorer and copied
+> into WSL also brings `*:Zone.Identifier` files along. Use `get-kits.sh` or `git clone`.
+>
+> Already have a ZIP copy? Delete its folder and get the kit again with `get-kits.sh` (or
+> `git clone`). Nothing in a fresh kit folder is worth keeping: the setup builds it all again.
 
 ## 2. Set up a kit
 
 ```sh
 cd ~/retro/development-kit-c64-and-fujinet
 tools/setup-linux.sh               # Linux and WSL2
-tools/setup-macos.sh               # macOS (Atari XL, C64, Apple II, CPC)
+tools/setup-macos.sh               # macOS
 ```
 
 Everything is built into the kit's `opt/` folder, logs go to `build/logs/`. Nothing is installed
 system-wide except the packages the script asks you for. To get rid of a kit, delete its folder.
+
+> [!WARNING]
+> **Don't run a setup (or `make`) with `sudo`.** Only the `apt install` line the setup prints
+> needs `sudo`. A setup run as root leaves files owned by root in the kit, and every later
+> `make` or setup run as you fails with "Permission denied". If it happened, give the folder back
+> to yourself: `sudo chown -R "$USER": ~/retro/development-kit-c64-and-fujinet` (your kit's folder).
 
 ## 3. Check it
 
@@ -175,6 +187,10 @@ kits in `~/retro` are found by themselves (they sit next to the project folder).
 - **`make check` says something is missing:** it names the fix, usually one setup command.
 - **The setup stops with an apt line:** run that line in your own terminal, then the setup again.
 - **The kit is under `/mnt/c/...` in WSL:** move it into the Linux home (`~/retro`).
+- **"Permission denied" in a kit:** a setup or `make` ran with `sudo` once. Fix it with
+  `sudo chown -R "$USER": <kit folder>`, then go on without `sudo`.
+- **The kit's folder ends in `-main`, or `make versions` has no `kit:` line:** it came as a ZIP. Delete
+  it and get it again with `get-kits.sh` (step 1).
 - **A setup failed although nothing changed on your side:** sometimes a tool's download source
   changes or disappears. Make sure you are on the newest tag (`sh get-kits.sh` again): fixes come
   as new tags. If that doesn't help, open an issue in the kit's repository with the output of
