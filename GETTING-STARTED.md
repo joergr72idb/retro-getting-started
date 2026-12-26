@@ -108,6 +108,9 @@ system-wide except the packages the script asks you for. To get rid of a kit, de
 > needs `sudo`. A setup run as root leaves files owned by root in the kit, and every later
 > `make` or setup run as you fails with "Permission denied". If it happened, give the folder back
 > to yourself: `sudo chown -R "$USER": ~/retro/development-kit-c64-and-fujinet` (your kit's folder).
+> The setups, `get-kits.sh` and `get-workbench.sh` stop by themselves when they run as root. In
+> WSL, check that your prompt ends in `$`, not `#` (`#` = root: `exit`, or set your user as the
+> default in PowerShell: `wsl --manage Ubuntu --set-default-user <you>`).
 
 ## 3. Check it
 
