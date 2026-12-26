@@ -105,6 +105,17 @@ Open an issue in the repository it is about (a kit, a game), or here if you don'
 belongs. Reports from macOS and Windows (WSL2) are especially welcome: most testing so far
 happened on Linux.
 
+## Thanks
+
+- [Visual Studio Code](https://code.visualstudio.com/) (Microsoft): `get-workbench.sh` installs its portable
+  version, straight from Microsoft's download server.
+- [FujiNet](https://fujinet.online/) - Thomas Cherryhomes and the whole FujiNet community -,
+  [Meatloaf](https://github.com/idolpx/meatloaf), Duke's [M4 board](https://github.com/M4Duke/M4examples) and
+  Dylan Smith's [Spectranet](https://github.com/spectrumero/spectranet): the connections the whole project
+  stands on.
+- Everyone behind the compilers, emulators and tools in the kits: each kit's README thanks them by name, in
+  its section "Built on the work of others".
+
 ## Licence
 
 The scripts and texts here: MIT (see [LICENSE](LICENSE)). The kits, the games and the workbench
