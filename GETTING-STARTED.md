@@ -185,6 +185,14 @@ sh get-workbench.sh                # VS Code + the workbench into ~/retro, then 
 On the first start the workbench's Get Started page opens in `~/retro/my-first-project`. The
 kits in `~/retro` are found by themselves (they sit next to the project folder).
 
+VS Code first asks whether you trust the authors of the files in this folder: click **Yes, I trust
+the authors** (otherwise the workbench stays switched off and its view offers **Trust this folder**).
+Then click the robot head with radio waves in the column of icons on the far left. The **Retro
+Workbench** view opens and lists your kits, each with its maker's sign once it is checked. A red
+error mark means not set up yet: click the tools button on its row (or right-click it, **Set up the
+kit**). No kits listed? Click **Get kits**.
+Kits added while VS Code was open? Click **Refresh**.
+
 ## 8. When something goes wrong
 
 - **`make check` says something is missing:** it names the fix, usually one setup command.
