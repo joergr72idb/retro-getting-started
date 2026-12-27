@@ -43,7 +43,7 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | put your own real machine on the network | the network hardware under "Words you will meet"; then the kit for your machine: `make disk` writes your program as a disk or tape image for it (`.atr`, `.d64`, `.dsk`, `.tap`, ...) |
 | call a mailbox like in 1987 | [Berlin Blues BBS](https://github.com/joergr72idb/atari-fujinet-berlin-blues-bbs), with [cpc-telnet](https://github.com/joergr72idb/cpc-telnet) on a Schneider CPC |
 | let an AI assistant drive the emulator | `make mcp` in any kit: see "AI agents" in [GETTING-STARTED.md](GETTING-STARTED.md#6-let-an-ai-agent-drive-the-emulator-make-mcp) |
-| learn how computers really work | a course for trainees built on all of this - coming up, not public yet |
+| learn how computers really work | [Coaching](https://github.com/joergr72idb/coaching), a course for trainees built on all of this (English and German, in the browser) |
 
 ## The nine machines
 
@@ -88,7 +88,7 @@ you know them all.
 ## How it fits together
 
 ```
-  people             a course for trainees, built on these projects (coming up)
+  people             a course for trainees, built on these projects (coaching)
   things on the net  games, a mailbox, a telnet client, MQTT, demos
   the connection     FujiNet, Meatloaf, M4, Spectranet
   the workbench      development kits for 9 machines: compiler, emulator, network emulation,
