@@ -55,7 +55,7 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | Schneider/Amstrad CPC | [cpc-and-m4](https://github.com/joergr72idb/development-kit-cpc-and-m4) | C (SDCC), assembler (RASM) | CPCSyntaxError | M4 board | yes |
 | Atari ST | [atari-st-and-sting](https://github.com/joergr72idb/development-kit-atari-st-and-sting) | C (GCC 13) | Hatari + EmuTOS | STinG (next step) | yes |
 | IBM PC/AT | [pc-and-fujinet](https://github.com/joergr72idb/development-kit-pc-and-fujinet) | C (Open Watcom) | 86Box + FreeDOS | FujiNet (RS-232) | yes |
-| Sinclair QL | [ql-and-fujinet](https://github.com/joergr72idb/development-kit-ql-and-fujinet) | C (C68), assembler (GNU as) | sQLux | not yet | yes |
+| Sinclair QL | [ql-and-fujinet](https://github.com/joergr72idb/development-kit-ql-and-fujinet) | C (C68), assembler (GNU as) | sQLux | FujiNet, emulator only ([fujinet-ql](https://github.com/joergr72idb/fujinet-ql), unofficial) | yes |
 | ZX Spectrum | [zx-spectrum-and-spectranet](https://github.com/joergr72idb/development-kit-zx-spectrum-and-spectranet) | C (z88dk) | Fuse | Spectranet | yes |
 | Commodore Amiga | [amiga-and-fujinet](https://github.com/joergr72idb/development-kit-amiga-and-fujinet) | C (vbcc; on macOS GCC from amiga-gcc) | FS-UAE + AROS | FujiNet (serial) | yes |
 
