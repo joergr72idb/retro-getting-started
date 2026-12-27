@@ -7,8 +7,7 @@ its own README says so.
 ## 0. What you need
 
 - **Linux** (Debian or Ubuntu; tested on Ubuntu 26.04): all nine kits.
-- **macOS** with [Homebrew](https://brew.sh): all nine kits (tested on Apple Silicon). The Amiga
-  kit builds GCC from amiga-gcc there instead of vbcc.
+- **macOS** with [Homebrew](https://brew.sh): all nine kits (tested on Apple Silicon).
 - **Windows**: inside **WSL2**, a real Linux within Windows (`wsl --install -d Ubuntu-26.04` in
   PowerShell as administrator, then restart). Emulator windows come through WSLg. Work in the
   Linux home (`~/`), **never under `/mnt/c/...`**: that is slow, and its file permissions break
@@ -61,9 +60,9 @@ Measured on the author's Linux computer, with all nine kits set up and in use fo
 | C64 | 1.6 GB | IBM PC/AT | 4.2 GB |
 | Apple II | 1.2 GB | Sinclair QL | 0.1 GB |
 | Schneider CPC | 0.2 GB | ZX Spectrum | 1.2 GB |
-| Amiga | 0.6 GB | VS Code with the workbench | 1.0 GB |
+| Amiga | 3.0 GB | VS Code with the workbench | 1.0 GB |
 
-**All of it together: about 15 GB.** Plan for that if you want everything; one or two kits need
+**All of it together: about 17 GB.** Plan for that if you want everything; one or two kits need
 much less. Most of the space is the downloaded sources in each kit's `src/` (kept, so a single
 part can be rebuilt) and the build output in `build/`. The system packages
 the setups ask for come on top.

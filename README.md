@@ -57,7 +57,7 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | IBM PC/AT | [pc-and-fujinet](https://github.com/joergr72idb/development-kit-pc-and-fujinet) | C (Open Watcom) | 86Box + FreeDOS | FujiNet (RS-232) | yes |
 | Sinclair QL | [ql-and-fujinet](https://github.com/joergr72idb/development-kit-ql-and-fujinet) | C (C68), assembler (GNU as) | sQLux | FujiNet, emulator only ([fujinet-ql](https://github.com/joergr72idb/fujinet-ql), unofficial) | yes |
 | ZX Spectrum | [zx-spectrum-and-spectranet](https://github.com/joergr72idb/development-kit-zx-spectrum-and-spectranet) | C (z88dk) | Fuse | Spectranet | yes |
-| Commodore Amiga | [amiga-and-fujinet](https://github.com/joergr72idb/development-kit-amiga-and-fujinet) | C (vbcc; on macOS GCC from amiga-gcc) | FS-UAE + AROS | FujiNet (serial) | yes |
+| Commodore Amiga | [amiga-and-fujinet](https://github.com/joergr72idb/development-kit-amiga-and-fujinet) | C (GCC 6.5; vbcc optional on Linux) | FS-UAE + AROS | FujiNet (serial) | yes |
 
 All nine run on Linux and macOS, and on Windows inside WSL2. Every kit can do the same few things with the
 same commands (`make`, `make run`, `make shot`, `make mcp`, `make new`), so once you know one kit,
