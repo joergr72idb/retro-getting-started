@@ -5,7 +5,7 @@
 > on real machines and the decisions about what goes in are mine. If you'd rather not spend your
 > time on AI-assisted work, that's completely fine - thanks for stopping by!
 
-Nine computers from the 1980s, all of them back on today's network. You can write a program in C
+Ten computers from the 1980s, all of them back on today's network. You can write a program in C
 on a modern Linux or Mac, run it in an emulator that reaches the internet, get a screenshot back
 without opening a window - and then run the same program on the real machine. Or let an AI
 assistant drive the emulator for you.
@@ -29,10 +29,10 @@ The setup builds the compiler and the emulator into the kit's own `opt/` folder,
 run takes a while. After that, `make run` opens the emulator in a window. If you prefer VS Code:
 `sh get-workbench.sh` gets it with the Retro Workbench, which drives all the kits (see step 7 of
 the guide). The whole walk, for any
-of the nine machines and for macOS: [GETTING-STARTED.md](GETTING-STARTED.md). It also explains
+of the ten machines and for macOS: [GETTING-STARTED.md](GETTING-STARTED.md). It also explains
 the two ways to use the kits - each one stand-alone, or all in one retro folder with its own VS
 Code (delete the folder and everything is gone) - and how much disk space a full install takes
-(about 15 GB).
+(about 26 GB).
 
 ## Pick your path
 
@@ -45,7 +45,7 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | let an AI assistant drive the emulator | `make mcp` in any kit: see "AI agents" in [GETTING-STARTED.md](GETTING-STARTED.md#6-let-an-ai-agent-drive-the-emulator-make-mcp) |
 | learn how computers really work | [Coaching](https://github.com/joergr72idb/coaching), a course for trainees built on all of this (English and German, in the browser) |
 
-## The nine machines
+## The ten machines
 
 | Machine | Kit | Language | Emulator | Network | Kit on macOS |
 |---|---|---|---|---|---|
@@ -58,8 +58,10 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | Sinclair QL | [ql-and-fujinet](https://github.com/joergr72idb/development-kit-ql-and-fujinet) | C (C68), assembler (GNU as) | sQLux | FujiNet, emulator only ([fujinet-ql](https://github.com/joergr72idb/fujinet-ql), unofficial) | yes |
 | ZX Spectrum | [zx-spectrum-and-spectranet](https://github.com/joergr72idb/development-kit-zx-spectrum-and-spectranet) | C (z88dk) | Fuse | Spectranet | yes |
 | Commodore Amiga | [amiga-and-fujinet](https://github.com/joergr72idb/development-kit-amiga-and-fujinet) | C (GCC 6.5; vbcc optional on Linux) | FS-UAE + AROS | FujiNet (serial) | yes |
+| Texas Instruments TI-99/4A | [ti99-4a-and-tipi](https://github.com/joergr72idb/development-kit-ti99-4a-and-tipi) | C (GCC 14) | MAME | TIPI | not yet |
 
-All nine run on Linux and macOS, and on Windows inside WSL2. Every kit can do the same few things with the
+All ten run on Linux and on Windows inside WSL2, and all but the TI-99/4A on macOS. The TI-99/4A is the newest: tried in the
+emulator only, and it needs the ROM files of your own console. Every kit can do the same few things with the
 same commands (`make`, `make run`, `make shot`, `make mcp`, `make new`), so once you know one kit,
 you know them all.
 
@@ -91,7 +93,7 @@ you know them all.
   people             a course for trainees, built on these projects (coaching)
   things on the net  games, a mailbox, a telnet client, MQTT, demos
   the connection     FujiNet, Meatloaf, M4, Spectranet
-  the workbench      development kits for 9 machines: compiler, emulator, network emulation,
+  the workbench      development kits for 10 machines: compiler, emulator, network emulation,
                      headless screenshots and an MCP server for AI agents
 ```
 
