@@ -7,14 +7,14 @@ its own README says so.
 ## 0. What you need
 
 - **Linux** (Debian or Ubuntu; tested on Ubuntu 26.04): all ten kits.
-- **macOS** with [Homebrew](https://brew.sh): all kits but the TI-99/4A's (tested on Apple Silicon).
+- **macOS** with [Homebrew](https://brew.sh): all ten kits (tested on Apple Silicon).
 - **Windows**: inside **WSL2**, a real Linux within Windows (`wsl --install -d Ubuntu-26.04` in
   PowerShell as administrator, then restart). Emulator windows come through WSLg. Work in the
   Linux home (`~/`), **never under `/mnt/c/...`**: that is slow, and its file permissions break
   the builds.
 - **git**, free disk space (see below) and some time: each kit builds its compiler and emulator
   from source into its own folder. That takes from a minute to about an hour per kit, once (the
-  TI-99/4A's a little more).
+  TI-99/4A's a little more on Linux).
 
 The setup scripts never use `sudo` themselves. When a system package is missing they print the
 `apt install` (or `brew install`) line for you to run, and stop. Run it, then start the setup again.

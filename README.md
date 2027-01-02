@@ -58,9 +58,9 @@ Code (delete the folder and everything is gone) - and how much disk space a full
 | Sinclair QL | [ql-and-fujinet](https://github.com/joergr72idb/development-kit-ql-and-fujinet) | C (C68), assembler (GNU as) | sQLux | FujiNet, emulator only ([fujinet-ql](https://github.com/joergr72idb/fujinet-ql), unofficial) | yes |
 | ZX Spectrum | [zx-spectrum-and-spectranet](https://github.com/joergr72idb/development-kit-zx-spectrum-and-spectranet) | C (z88dk) | Fuse | Spectranet | yes |
 | Commodore Amiga | [amiga-and-fujinet](https://github.com/joergr72idb/development-kit-amiga-and-fujinet) | C (GCC 6.5; vbcc optional on Linux) | FS-UAE + AROS | FujiNet (serial) | yes |
-| Texas Instruments TI-99/4A | [ti99-4a-and-tipi](https://github.com/joergr72idb/development-kit-ti99-4a-and-tipi) | C (GCC 14) | MAME | TIPI | not yet |
+| Texas Instruments TI-99/4A | [ti99-4a-and-tipi](https://github.com/joergr72idb/development-kit-ti99-4a-and-tipi) | C (GCC 14) | MAME | TIPI | yes |
 
-All ten run on Linux and on Windows inside WSL2, and all but the TI-99/4A on macOS. The TI-99/4A is the newest: tried in the
+All ten run on Linux, on macOS and on Windows inside WSL2. The TI-99/4A is the newest: tried in the
 emulator only, and it needs the ROM files of your own console. Every kit can do the same few things with the
 same commands (`make`, `make run`, `make shot`, `make mcp`, `make new`), so once you know one kit,
 you know them all.
